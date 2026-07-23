@@ -22,4 +22,6 @@ fi
 
 link_configs
 
+setup_kitty_shortcut windows
+
 echo "Windows (WSL) setup complete."

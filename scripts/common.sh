@@ -30,3 +30,37 @@ link_configs() {
   link "config/tmux/tmux.conf" "$HOME/.config/tmux/tmux.conf"
   link "config/zsh/.zshrc" "$HOME/.zshrc"
 }
+
+# Sets Ctrl+Alt+T to open kitty, on the desktop environments that support it.
+setup_kitty_shortcut() {
+  case "$1" in
+    gnome)
+      gsettings set org.gnome.desktop.default-applications.terminal exec 'kitty'
+      if has_cmd update-alternatives; then
+        sudo update-alternatives --set x-terminal-emulator "$(command -v kitty)"
+      fi
+      echo "Ctrl+Alt+T will open kitty (GNOME's default terminal shortcut)."
+      ;;
+    macos)
+      brew install skhd
+      link "config/skhdrc" "$HOME/.config/skhd/skhdrc"
+      brew services start skhd
+      echo "Ctrl+Alt+T will open kitty via skhd, once you grant it Accessibility"
+      echo "permission: System Settings > Privacy & Security > Accessibility > skhd."
+      ;;
+    windows)
+      local start_menu
+      start_menu="$(wslpath "$(powershell.exe -NoProfile -Command '[Environment]::GetFolderPath("StartMenu")' | tr -d '\r')")/Programs"
+      powershell.exe -NoProfile -Command "
+        \$ws = New-Object -ComObject WScript.Shell
+        \$sc = \$ws.CreateShortcut('$(wslpath -w "$start_menu")\Kitty.lnk')
+        \$sc.TargetPath = 'wsl.exe'
+        \$sc.Arguments = '-e kitty'
+        \$sc.HotKey = 'CTRL+ALT+T'
+        \$sc.Save()
+      " >/dev/null
+      echo "Ctrl+Alt+T will open kitty via a Start Menu shortcut (Windows may"
+      echo "require you to run the shortcut once manually before the hotkey works)."
+      ;;
+  esac
+}

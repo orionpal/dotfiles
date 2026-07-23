@@ -1,0 +1,2 @@
+# Open a new kitty window
+ctrl + alt - t : open -a kitty

@@ -14,4 +14,6 @@ brew install kitty neovim tmux zsh
 
 link_configs
 
+setup_kitty_shortcut macos
+
 echo "macOS setup complete."

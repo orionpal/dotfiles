@@ -10,4 +10,8 @@ sudo apt-get install -y kitty neovim tmux zsh
 
 link_configs
 
+if [[ "${XDG_CURRENT_DESKTOP:-}" == *GNOME* ]]; then
+  setup_kitty_shortcut gnome
+fi
+
 echo "Linux setup complete."
