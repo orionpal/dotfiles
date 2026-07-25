@@ -6,7 +6,7 @@ source "$SCRIPT_DIR/common.sh"
 
 echo "Installing packages via apt..."
 sudo apt-get update
-sudo apt-get install -y kitty neovim tmux zsh
+sudo apt-get install -y kitty neovim tmux zsh python-is-python3
 
 link_configs
 
