@@ -16,6 +16,7 @@ Detects the current OS and runs the matching script in `scripts/`, which install
 - **Editor**: Neovim, with [lazy.nvim](https://github.com/folke/lazy.nvim) bootstrapped automatically — `config/nvim/` (dark colorscheme, line numbers)
 - **Shell**: zsh — `config/zsh/.zshrc`
 - **Multiplexer**: tmux — `config/tmux/tmux.conf`
+- **Claude Code**: global conventions (directory/file-size limits) any agent should follow — `config/CLAUDE.md`, linked to `~/.claude/CLAUDE.md`
 
 ## Layout
 

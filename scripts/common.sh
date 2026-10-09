@@ -29,6 +29,7 @@ link_configs() {
   link "config/nvim" "$HOME/.config/nvim"
   link "config/tmux/tmux.conf" "$HOME/.config/tmux/tmux.conf"
   link "config/zsh/.zshrc" "$HOME/.zshrc"
+  link "config/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 }
 
 # Sets Ctrl+Alt+T to open kitty, on the desktop environments that support it.
