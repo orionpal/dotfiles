@@ -13,4 +13,5 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("options")
+require("lsp")
 require("lazy").setup(require("plugins"))
