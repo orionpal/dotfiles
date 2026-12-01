@@ -6,7 +6,12 @@ source "$SCRIPT_DIR/common.sh"
 
 echo "Installing packages via apt..."
 sudo apt-get update
-sudo apt-get install -y kitty neovim tmux zsh python-is-python3
+sudo apt-get install -y kitty tmux zsh python-is-python3
+
+# apt's neovim is too old for the LSP config (needs 0.11+); use the snap instead.
+# Remove the apt copy so it can't shadow /snap/bin/nvim on PATH.
+sudo apt-get remove -y neovim
+sudo snap install nvim --classic
 
 link_configs
 
