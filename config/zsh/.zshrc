@@ -26,6 +26,23 @@ HISTSIZE=10000
 SAVEHIST=10000
 setopt SHARE_HISTORY HIST_IGNORE_DUPS
 
+# ============================
+# Colors (matching Ubuntu's default bash look)
+# ============================
+
+# Prompt: bold green user@host, bold blue path, then $ (or # as root)
+PROMPT='%B%F{green}%n@%m%f%b:%B%F{blue}%~%f%b%(!.#.$) '
+
+# Colored ls/grep output. GNU ls (Linux) uses --color; BSD ls (macOS) uses -G.
+if ls --color=auto / >/dev/null 2>&1; then
+  command -v dircolors >/dev/null && eval "$(dircolors -b)"
+  alias ls='ls --color=auto'
+else
+  alias ls='ls -G'
+fi
+alias grep='grep --color=auto'
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"  # color tab-completion menus too
+
 # Auto-start tmux for interactive shells (but not inside tmux already)
 if command -v tmux >/dev/null 2>&1; then
   if [[ -o interactive ]] && [[ -z "$TMUX" ]]; then
