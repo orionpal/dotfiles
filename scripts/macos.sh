@@ -13,6 +13,7 @@ echo "Installing packages via Homebrew..."
 brew install kitty neovim tmux zsh
 
 link_configs
+set_default_shell_zsh
 
 setup_kitty_shortcut macos
 

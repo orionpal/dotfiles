@@ -32,6 +32,26 @@ link_configs() {
   link "config/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 }
 
+# Makes zsh the login shell. chsh only accepts shells listed in /etc/shells,
+# which a package-manager zsh (e.g. Homebrew's) may be missing from.
+set_default_shell_zsh() {
+  local zsh_path
+  zsh_path="$(command -v zsh)"
+
+  if [[ "$(basename "${SHELL:-}")" == "zsh" ]]; then
+    echo "zsh is already the default shell."
+    return
+  fi
+
+  if ! grep -qxF "$zsh_path" /etc/shells; then
+    echo "$zsh_path" | sudo tee -a /etc/shells >/dev/null
+  fi
+
+  echo "Setting default shell to $zsh_path (may ask for your password)..."
+  chsh -s "$zsh_path"
+  echo "Default shell is now zsh; open a new terminal for it to take effect."
+}
+
 # Sets Ctrl+Alt+T to open kitty, on the desktop environments that support it.
 setup_kitty_shortcut() {
   case "$1" in

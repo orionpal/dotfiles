@@ -14,6 +14,7 @@ sudo apt-get remove -y neovim
 sudo snap install nvim --classic
 
 link_configs
+set_default_shell_zsh
 
 if [[ "${XDG_CURRENT_DESKTOP:-}" == *GNOME* ]]; then
   setup_kitty_shortcut gnome

@@ -31,6 +31,7 @@ if ! has_cmd win32yank.exe; then
 fi
 
 link_configs
+set_default_shell_zsh
 
 setup_kitty_shortcut windows
 
