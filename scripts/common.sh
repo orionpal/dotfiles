@@ -75,8 +75,10 @@ setup_kitty_shortcut() {
       powershell.exe -NoProfile -Command "
         \$ws = New-Object -ComObject WScript.Shell
         \$sc = \$ws.CreateShortcut('$(wslpath -w "$start_menu")\Kitty.lnk')
-        \$sc.TargetPath = 'wsl.exe'
-        \$sc.Arguments = '-e kitty'
+        # wslg.exe, unlike wsl.exe, opens no console window. It isn't on PATH and
+        # doesn't support -e.
+        \$sc.TargetPath = \"\$env:ProgramW6432\WSL\wslg.exe\"
+        \$sc.Arguments = '--cd ~ -- kitty'
         \$sc.HotKey = 'CTRL+ALT+T'
         \$sc.Save()
       " >/dev/null
