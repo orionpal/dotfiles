@@ -18,3 +18,15 @@ vim.api.nvim_create_autocmd("UIEnter", {
     pcall(vim.api.nvim_del_augroup_by_name, "nvim.progress")
   end,
 })
+
+-- Show the error message in a popup whenever ]d / [d jumps to a diagnostic
+-- (by default the jump only moves the cursor). Ctrl-W d opens it manually.
+vim.diagnostic.config({
+  jump = {
+    on_jump = function(diagnostic, bufnr)
+      if diagnostic then
+        vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+      end
+    end,
+  },
+})
