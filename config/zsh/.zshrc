@@ -46,7 +46,8 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"  # color tab-completion 
 # Auto-start tmux for interactive shells (but not inside tmux already)
 if command -v tmux >/dev/null 2>&1; then
   if [[ -o interactive ]] && [[ -z "$TMUX" ]]; then
-    # Attach to "main" if it exists, otherwise create it
-    tmux attach -t main || tmux new -s main
+    # Fresh session per terminal, removed when the terminal closes or detaches.
+    # For a session that persists, run: tmux new -A -s main
+    tmux new-session \; set-option destroy-unattached on
   fi
 fi
